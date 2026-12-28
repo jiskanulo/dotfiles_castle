@@ -61,6 +61,10 @@ fpath=(
   $fpath
 )
 
+# Homebrew
+# Let `brew cleanup` drop cached downloads after 30 days (default: 120).
+export HOMEBREW_CLEANUP_MAX_AGE_DAYS=30
+
 # composer
 if [ $commands[composer] ]; then
   path=(
