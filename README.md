@@ -23,6 +23,10 @@ MISE_GLOBAL_CONFIG_FILE=~/Workspace/github.com/jiskanulo/dotfiles_castle/home/.c
 git -C ~/Workspace/github.com/jiskanulo/dotfiles_castle config core.hooksPath .githooks
 ```
 
+Then exclude `~/Workspace` from Spotlight by hand: System Settings > Spotlight >
+Search Privacy…, add the folder with `+`. mise can only turn indexing on or off for
+the whole machine.
+
 After that, plain `mise bootstrap` re-applies everything.
 
 see also
