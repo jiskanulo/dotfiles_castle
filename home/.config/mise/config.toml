@@ -37,7 +37,7 @@ ln -sfn ~/Workspace/github.com/jiskanulo/agents_castle ~/.homesick/repos/agents_
 HOMESHICK_DIR="$(brew --prefix)/opt/homeshick" "$(brew --prefix)/bin/homeshick" --batch link dotfiles_castle agents_castle
 """
 
-[bootstrap.macos.dock]
+[bootstrap.settings.macos.dock]
 autohide = true
 orientation = "left"
 tilesize = 48
@@ -45,17 +45,17 @@ magnification = false
 show_recents = false
 mru_spaces = false
 
-[bootstrap.macos.finder]
+[bootstrap.settings.macos.finder]
 show_pathbar = true
 show_status_bar = true
 preferred_view_style = "list"
 
-[bootstrap.macos.keyboard]
+[bootstrap.settings.macos.keyboard]
 key_repeat = 2
 initial_key_repeat = 15
 press_and_hold = false
 fn_state = true
 
-[bootstrap.macos.trackpad]
+[bootstrap.settings.macos.trackpad]
 tap_to_click = true
 three_finger_drag = true
