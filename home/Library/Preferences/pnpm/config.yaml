@@ -1,0 +1,4 @@
+# pnpm 11+ does not read npm's global config. Credentials go to auth.ini next to
+# this file, never here. To use another registry in one project, set `registry`
+# in its pnpm-workspace.yaml: this file wins over a project's .npmrc.
+registry: https://npm.flatt.tech/

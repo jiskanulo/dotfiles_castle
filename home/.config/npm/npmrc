@@ -1,0 +1,4 @@
+; npm's global config (NPM_CONFIG_GLOBALCONFIG in ~/.zshenv). Not ~/.npmrc: `npm
+; login` writes tokens there, and this repository is public. ~/.npmrc and a
+; project's .npmrc both override this file.
+registry=https://npm.flatt.tech/
