@@ -68,6 +68,8 @@ fi
 # kiro
 [[ "$TERM_PROGRAM" == "kiro" ]] && . "$(kiro --locate-shell-integration-path zsh)"
 
+[[ -r $HOME/.config/zsh/completion-cache ]] && source $HOME/.config/zsh/completion-cache
+
 autoload -Uz compinit && compinit -i -u
 
 # gcloud: must follow compinit, or its completion.zsh.inc runs a bare

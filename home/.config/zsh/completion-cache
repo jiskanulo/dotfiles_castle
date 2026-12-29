@@ -1,0 +1,34 @@
+# Completions that a tool prints for itself, cached outside git so they follow
+# the installed version. Each is regenerated when the tool's binary changes
+# (resolved path or mtime). Source before compinit. Hand-written completions
+# stay in ~/.config/zsh/completions.
+() {
+  emulate -L zsh
+  zmodload -F zsh/stat b:zstat 2>/dev/null || return
+  local dir=${XDG_CACHE_HOME:-$HOME/.cache}/zsh/completions
+  local tool bin stamp tmp
+  local -a mtime
+  local -A generate=(
+    rustup     'completions zsh'
+    sentry-cli 'completions zsh'
+    uv         'generate-shell-completion zsh'
+  )
+  [[ -d $dir ]] || command mkdir -p $dir || return
+  for tool in ${(k)generate}; do
+    (( $+commands[$tool] )) || continue
+    bin=${commands[$tool]:A}
+    # A mise shim resolves to mise itself, whatever the tool's version is.
+    [[ ${bin:t} == mise ]] && bin=$(command mise which $tool 2>/dev/null)
+    [[ -n $bin ]] && zstat -A mtime +mtime $bin 2>/dev/null || continue
+    stamp="$bin $mtime[1]"
+    [[ -s $dir/_$tool && -r $dir/.$tool.stamp && "$(<$dir/.$tool.stamp)" == $stamp ]] && continue
+    tmp=$dir/.$tool.$$
+    # On failure keep the previous file and try again in the next shell.
+    if $bin ${=generate[$tool]} >| $tmp 2>/dev/null && [[ -s $tmp ]]; then
+      command mv -f $tmp $dir/_$tool && print -r -- $stamp >| $dir/.$tool.stamp
+    else
+      command rm -f $tmp
+    fi
+  done
+  fpath=($dir $fpath)
+}
