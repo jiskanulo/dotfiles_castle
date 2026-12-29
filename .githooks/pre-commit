@@ -19,8 +19,8 @@ fi
 # --- 2. Known credential shapes in staged added lines ------------------------
 # Focused list to keep false positives low: Anthropic / OpenAI-style / GitHub /
 # Slack / AWS keys and private-key blocks.
-token_re='sk-ant-[A-Za-z0-9_-]{16,}|sk-[A-Za-z0-9]{24,}|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{22,}|gho_[A-Za-z0-9]{36}|xox[baprs]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----'
-hits=$(git diff --cached --diff-filter=ACMR -U0 | grep -E '^[+]' | grep -vE '^[+][+][+]' | grep -nE "$token_re" || true)
+token_re='(^|[^A-Za-z0-9_-])(sk-ant-[A-Za-z0-9_-]{16,}|sk-[A-Za-z0-9_-]{24,}|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{22,}|gho_[A-Za-z0-9]{36}|xox[baprs]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)'
+hits=$(git diff --cached --diff-filter=ACMR -U0 | grep -E '^[+]' | grep -vE '^[+][+][+] (b/|/dev/null)' | grep -nE "$token_re" || true)
 if [ -n "$hits" ]; then
   echo "BLOCKED: credential-shaped strings in staged added lines:" >&2
   echo "$hits" | sed -E "s/($token_re)/<redacted>/g" >&2
