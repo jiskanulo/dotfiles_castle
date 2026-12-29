@@ -19,18 +19,22 @@ gh auth login && gh auth setup-git
 git clone https://github.com/jiskanulo/dotfiles_castle ~/Workspace/github.com/jiskanulo/dotfiles_castle
 
 # 4. Bootstrap from the castle's mise config. This clones the other repos,
-#    symlinks both castles into ~/.homesick/repos and runs `homeshick link`,
-#    which links ~/.config/mise/config.toml for later runs.
+#    symlinks both castles into ~/.homesick/repos, runs `homeshick link` (which
+#    links ~/.config/mise/config.toml for later runs), enables both castles' git
+#    hooks and creates the directory for the zsh history.
 MISE_GLOBAL_CONFIG_FILE=~/Workspace/github.com/jiskanulo/dotfiles_castle/home/.config/mise/config.toml mise bootstrap
 unset GIT_CONFIG_GLOBAL
-
-# 5. Enable this repo's git hooks
-git -C ~/Workspace/github.com/jiskanulo/dotfiles_castle config core.hooksPath .githooks
 ```
 
-Then exclude `~/Workspace` from Spotlight by hand: System Settings > Spotlight >
-Search Privacy…, add the folder with `+`. mise can only turn indexing on or off for
-the whole machine.
+Then set up by hand what is not in git:
+
+- `~/.gitconfig.local`: add `user.name`, `user.email` and `user.signingkey` to the
+  file from step 2, and import the GPG key. `.gitconfig` signs every commit, so
+  committing fails without it.
+- `~/.claude/op.env`: the environment file that the `claude` shell function passes
+  to `op run`. It needs the 1Password CLI, signed in.
+- Spotlight: exclude `~/Workspace` in System Settings > Spotlight > Search Privacy…,
+  with `+`. mise can only turn indexing on or off for the whole machine.
 
 After that, plain `mise bootstrap` re-applies everything.
 
