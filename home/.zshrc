@@ -68,7 +68,10 @@ fi
 # kiro
 [[ "$TERM_PROGRAM" == "kiro" ]] && . "$(kiro --locate-shell-integration-path zsh)"
 
-autoload -Uz compinit && compinit -i -u
+[[ -r $HOME/.config/zsh/completion-cache ]] && source $HOME/.config/zsh/completion-cache
+
+# -u: load completions from group-writable directories (Homebrew's) without asking
+autoload -Uz compinit && compinit -u
 
 # gcloud: must follow compinit, or its completion.zsh.inc runs a bare
 # `compinit` that prompts about insecure directories.

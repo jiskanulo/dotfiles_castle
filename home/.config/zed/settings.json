@@ -52,11 +52,6 @@
   "collaboration_panel": {
     "dock": "left"
   },
-  "agent": {
-    "dock": "right",
-    "favorite_models": [],
-    "model_parameters": []
-  },
   "git_panel": {
     "dock": "left"
   },

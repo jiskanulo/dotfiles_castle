@@ -14,3 +14,6 @@ fi
 # (e.g. Claude Code's Bash tool, git hooks) that inherit a PATH stamped
 # by `mise activate` from a parent interactive shell.
 export PATH="$HOME/.local/share/mise/shims:$PATH"
+
+# Takumi Guard registry for npm (and pnpm 10); see the comment in the file.
+export NPM_CONFIG_GLOBALCONFIG="$HOME/.config/npm/npmrc"
