@@ -27,7 +27,8 @@ git config core.hooksPath .githooks
 ## Commits
 
 Commits land directly on master (no PR flow); the branch-first rule does
-not apply here. Push only when asked.
+not apply here. The exception is a session told to work on its own branch,
+such as a Claude project thread: it may open a PR. Push only when asked.
 
 ## Related castle
 
