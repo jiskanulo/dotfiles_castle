@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Dotfiles managed by [homeshick](https://github.com/andsens/homeshick). All files live under `home/` (the "castle root") and are symlinked to `$HOME` by homeshick.
+Dotfiles managed by [homeshick](https://github.com/andsens/homeshick). Files under `home/` (the "castle root") are symlinked to `$HOME` by homeshick. Files outside it (`.claude/`, `.githooks/`, `README.md`, this file) serve the repository itself and are not linked.
 
 ## Applying changes
 
